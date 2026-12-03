@@ -1,0 +1,1 @@
+Deliberately vulnerable training app (fake data only). Do not deploy.

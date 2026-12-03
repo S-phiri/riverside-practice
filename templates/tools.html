@@ -1,0 +1,14 @@
+<ul>
+{% for tool in tools %}
+  <li>{{ tool.name }} – {{ tool.description | safe }}
+  {% if tool.on_loan %}
+    <small>Out with {{ tool.borrower }}</small>
+  {% else %}
+    <form method="post" action="/tools/{{ tool.id }}/borrow">
+      <input name="member_id" placeholder="Your member number">
+      <button>Borrow</button>
+    </form>
+  {% endif %}
+  </li>
+{% endfor %}
+</ul>
