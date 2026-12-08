@@ -19,7 +19,7 @@ conn = psycopg2.connect(DB_URL)
 @app.get("/tools", response_class=HTMLResponse)
 def list_tools(request: Request, q: str = ""):
     cur = conn.cursor()
-    cur.execute(f"SELECT id, name, description FROM tools WHERE name ILIKE '%{q}%'")
+    cur.execute("SELECT id, name, description FROM tools WHERE name ILIKE %s", (f"%{q}%",))
     tools = cur.fetchall()
     result = []
     for t in tools:
